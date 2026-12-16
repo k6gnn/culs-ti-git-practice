@@ -46,7 +46,25 @@
   each subset of NFA states reachable from the start, and no others.
   ```
   [nfa]
-  (error "TODO: nfa->dfa"))
+  (def {:alphabet sigma :start q0 :accepting F} nfa)
+  (def start (subset [q0]))
+  (def delta @{start @{}})
+  (def states @[start])
+  (def work @[start])
+  (while (not (empty? work))
+    (def S (array/pop work))
+    (each byte sigma
+      (def T (step nfa S byte))
+      (put (delta S) byte T)
+      (unless (delta T)
+        (put delta T @{})
+        (array/push states T)
+        (array/push work T))))
+  {:states (tuple ;states)
+   :alphabet sigma
+   :start start
+   :accepting (struct ;(mapcat |(if (some F $) [$ true] []) states))
+   :delta (struct ;(mapcat (fn [[S row]] [S (table/to-struct row)]) (pairs delta)))})
 
 # Words whose third symbol from the end is `a`, over {a, b}. The 4-state
 # NFA from the spec: q0 loops on a and b, guesses the `a`, counts two more.

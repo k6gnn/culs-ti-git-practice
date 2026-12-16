@@ -14,17 +14,26 @@
    :accepting (struct ;(mapcat |[$ true] accepting))
    :delta (struct
             ;(mapcat (fn [[state row]]
-                       [state (struct ;(mapcat (fn [[sym targets]] [(in sym 0) (tuple ;targets)])
+                       [state (struct ;(mapcat (fn [[sym targets]]
+                                                 [(if (keyword? sym) sym (in sym 0))
+                                                  (tuple ;targets)])
                                                (pairs row)))])
                      (pairs delta)))})
 
-(defn- subset
-  [states]
-  (tuple ;(sorted (distinct states))))
+(defn- closure
+  [nfa states]
+  (def seen @{})
+  (def todo (array ;states))
+  (while (not (empty? todo))
+    (def q (array/pop todo))
+    (unless (seen q)
+      (put seen q true)
+      (array/concat todo (get-in nfa [:delta q :eps] []))))
+  (tuple ;(sorted (keys seen))))
 
 (defn- step
   [nfa S byte]
-  (subset (mapcat |(get-in nfa [:delta $ byte] []) S)))
+  (closure nfa (mapcat |(get-in nfa [:delta $ byte] []) S)))
 
 (defn nfa-accepts?
   ```
@@ -33,7 +42,7 @@
   ```
   [nfa input]
   (def {:alphabet sigma :start q0 :accepting F} nfa)
-  (var S (subset [q0]))
+  (var S (closure nfa [q0]))
   (each byte input
     (if (index-of byte sigma)
       (set S (step nfa S byte))
@@ -47,7 +56,7 @@
   ```
   [nfa]
   (def {:alphabet sigma :start q0 :accepting F} nfa)
-  (def start (subset [q0]))
+  (def start (closure nfa [q0]))
   (def delta @{start @{}})
   (def states @[start])
   (def work @[start])
@@ -89,5 +98,20 @@
             :p2 {}})) # TODO
 
 # Bonus: ε-NFAs for a*b* and for a+ | b+, over {a, b}.
-(def a-star-b-star nil) # TODO (bonus)
-(def a-plus-or-b-plus nil) # TODO (bonus)
+(def a-star-b-star
+  (make-nfa
+    :alphabet "ab"
+    :start :s0
+    :accepting [:s1]
+    :delta {:s0 {"a" [:s0] :eps [:s1]}
+            :s1 {"b" [:s1]}})) # TODO (bonus)
+(def a-plus-or-b-plus
+  (make-nfa
+    :alphabet "ab"
+    :start :s
+    :accepting [:a1 :b1]
+    :delta {:s  {:eps [:a0 :b0]}
+            :a0 {"a" [:a1]}
+            :a1 {"a" [:a1]}
+            :b0 {"b" [:b1]}
+            :b1 {"b" [:b1]}})) # TODO (bonus)

@@ -14,11 +14,14 @@
 
 (defn final-state [input]
   # TODO: use var, each, step and set, then return the final state.
-  (error "Complete final-state"))
+  (var state start)
+  (each byte input
+    (set state (step state byte)))
+  state)
 
 (defn accepts? [input]
   # TODO: compare the returned state with :even.
-  (error "Complete accepts?"))
+  (= (final-state input) :even))
 
 (assert (= true (accepts? "")) "empty input")
 (assert (= true (accepts? "0")) "zero preserves even")

@@ -45,7 +45,16 @@
 (defn run-mealy [machine input]
   # TODO: start at (machine :start); look up each cell in (machine :table);
   # raise "Expected 0 or 1" when the cell is missing.
-  (error "Complete run-mealy"))
+  (var state (machine :start))
+  (def output @"")
+  (each byte input
+    (def cell (get (get (machine :table) state) byte))
+    (if (= cell nil)
+      (error "Expected 0 or 1"))
+    (def [next-state symbol] cell)
+    (set state next-state)
+    (buffer/push-string output symbol))
+  (string output))
 
 # 4. Parity as a Mealy table.
 (def parity-machine

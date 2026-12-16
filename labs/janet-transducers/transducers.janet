@@ -59,8 +59,8 @@
 # 4. Parity as a Mealy table.
 (def parity-machine
   {:start :even
-   :table {:even {}  # TODO: [next-state output] for byte 48 and byte 49
-           :odd  {}}})
+   :table {:even {48 [:even "E"] 49 [:odd "O"]}  # TODO: [next-state output] for byte 48 and byte 49
+           :odd  {48 [:odd "O"]  49 [:even "E"]}}})
 
 # 5. Bonus: a Moore machine names an output for each state.
 (def moore-copier

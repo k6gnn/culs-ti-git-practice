@@ -1,10 +1,10 @@
 # Run from the repository root: janet labs/janet-dfa/parity.janet
-# Reference solution.
+# Complete the transition rows, then the two functions marked TODO.
 
 (def start :even)
 (def transitions
-  {:even {48 :even 49 :odd}
-   :odd  {48 :odd  49 :even}})
+  {:even {}  # TODO: one transition for byte 48 and one for byte 49
+   :odd  {}})
 
 (defn step [state byte]
   (def next-state (get (get transitions state) byte))
@@ -13,13 +13,12 @@
     next-state))
 
 (defn final-state [input]
-  (var state start)
-  (each byte input
-    (set state (step state byte)))
-  state)
+  # TODO: use var, each, step and set, then return the final state.
+  (error "Complete final-state"))
 
 (defn accepts? [input]
-  (= (final-state input) :even))
+  # TODO: compare the returned state with :even.
+  (error "Complete accepts?"))
 
 (assert (= true (accepts? "")) "empty input")
 (assert (= true (accepts? "0")) "zero preserves even")

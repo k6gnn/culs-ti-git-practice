@@ -66,12 +66,21 @@
 (def moore-copier
   {:start :q0
    :outputs {:q0 "0" :q1 "1"}
-   :transitions {:q0 {}  # TODO: the next state for byte 48 and byte 49
-                 :q1 {}}})
+   :transitions {:q0 {48 :q0 49 :q1}  # TODO: the next state for byte 48 and byte 49
+                 :q1 {48 :q0 49 :q1}}})
 
 (defn run-moore [machine input]
   # TODO (bonus): emit the start state's output, then one per state entered.
-  nil)
+  (var state (machine :start))
+  (def output @"")
+  (buffer/push-string output (get (machine :outputs) state))
+  (each byte input
+    (def next-state (get (get (machine :transitions) state) byte))
+    (if (= next-state nil)
+      (error "Expected 0 or 1"))
+    (set state next-state)
+    (buffer/push-string output (get (machine :outputs) state)))
+  (string output))
 
 # Checks. You do not need to change anything below.
 

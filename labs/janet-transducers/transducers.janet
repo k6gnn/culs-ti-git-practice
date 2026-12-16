@@ -29,7 +29,13 @@
 # 2. Moore parity: the start state's symbol, then one per state entered.
 (defn moore-parity [input]
   # TODO: like mealy-parity, with one append before the loop.
-  (error "Complete moore-parity"))
+  (var state start)
+  (def output @"")
+  (buffer/push-string output (parity-symbol state))
+  (each byte input
+    (set state (step state byte))
+    (buffer/push-string output (parity-symbol state)))
+  (string output))
 
 # 3. Any Mealy machine: each cell of its table is [next-state output].
 (def copier

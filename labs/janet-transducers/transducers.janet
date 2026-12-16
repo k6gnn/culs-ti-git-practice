@@ -19,7 +19,12 @@
 # 1. Mealy parity: after each byte, the symbol of the state entered.
 (defn mealy-parity [input]
   # TODO: var, a fresh @"" buffer, each, step, buffer/push-string, string.
-  (error "Complete mealy-parity"))
+  (var state start)
+  (def output @"")
+  (each byte input
+    (set state (step state byte))
+    (buffer/push-string output (parity-symbol state)))
+  (string output))
 
 # 2. Moore parity: the start state's symbol, then one per state entered.
 (defn moore-parity [input]

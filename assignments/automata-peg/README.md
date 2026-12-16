@@ -45,7 +45,7 @@ Work in your fork of this repository, as in the checkpoint:
 1. Fetch the assignment into your fork: on GitHub choose **Sync fork**, then run `git pull` locally.
 2. Commit in small steps with messages that say what changed, for example `Add even-as DFA` or `Handle bytes outside the alphabet`. One task finished in a single huge commit is harder to review.
 3. Push to `main` of your fork with `git push origin main`.
-4. Submit the link to your fork. The deadline and where to send the link are announced in the seminar. Whatever is on `main` at the deadline is graded.
+4. Bring the link to your fork to the exam. Whatever is on `main` of your fork at the exam is graded. See [Exam requirements](../../EXAM.md).
 
 ## Grading
 

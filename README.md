@@ -45,3 +45,7 @@ The graded assignment goes from recognition (DFA) through construction (NFA → 
 ## Lab 04: Prolog reachability
 
 Follow [Prolog: reachability and search order](labs/prolog/README.md). Answer its seven exercises in one PDF and push it to your fork as `homework/lab04/Prolog.pdf`.
+
+## Exam
+
+What your fork must contain on exam day, and what we will discuss: [Exam requirements](EXAM.md).
